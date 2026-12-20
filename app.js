@@ -141,20 +141,11 @@ contactForm.addEventListener('submit', (e) => {
         return;
     }
     
-    // Simulate form submission
-    const submitBtn = contactForm.querySelector('button[type="submit"]');
-    const originalText = submitBtn.textContent;
-    
-    submitBtn.textContent = 'Sending...';
-    submitBtn.disabled = true;
-    
-    // Simulate API call delay
-    setTimeout(() => {
-        alert('Thank you for your message! I\'ll get back to you soon.');
-        contactForm.reset();
-        submitBtn.textContent = originalText;
-        submitBtn.disabled = false;
-    }, 1500);
+    // Open the visitor's email client with the message pre-filled
+    const mailSubject = subject || `Portfolio contact from ${name}`;
+    const mailBody = `${message}\n\n- ${name} (${email})`;
+    window.location.href = `mailto:mahadevupradeep2007@gmail.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+    contactForm.reset();
 });
 
 // Navbar background on scroll
@@ -179,15 +170,12 @@ projectCards.forEach(card => {
     });
 });
 
-// Add click handlers for project buttons with "Coming Soon" tooltip
-const projectLinks = document.querySelectorAll('.project-buttons a');
-projectLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-        if (link.getAttribute('href') === '#') {
-            e.preventDefault();
-            alert('Coming Soon! This project will be available shortly.');
-        }
-    });
+// Open external project links in a new tab
+document.querySelectorAll('.project-buttons a').forEach(link => {
+    if (link.hostname && link.hostname !== window.location.hostname) {
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener');
+    }
 });
 
 // Add parallax effect to hero section
